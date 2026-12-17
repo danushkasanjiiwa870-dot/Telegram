@@ -138,6 +138,19 @@ Para criar uma enquete com imagens, defina `contentType: 'IMAGE'`, informe os ha
   Votos são cifrados. Para lê-los, escute `messages.update` e use `getAggregateVotesInPollMessage`.
 </Tip>
 
+### Adicionar uma opção à enquete
+
+Adicione uma opção a uma enquete existente informando a chave da mensagem da enquete. O Baileys cifra a opção com o segredo da mensagem da enquete, buscando-o na enquete armazenada; informe `messageSecret` você mesmo quando a enquete não estiver no armazenamento.
+
+```typescript
+await sock.sendMessage(jid, {
+    addPollOption: {
+        key: message.key,
+        optionName: 'New option'
+    }
+})
+```
+
 ### Pré-visualização de links
 
 ```bash
