@@ -160,6 +160,19 @@ For an image poll, set `contentType: 'IMAGE'`, supply the digests in `optionImag
 Poll votes are encrypted. To read them, listen for `messages.update` and use `getAggregateVotesInPollMessage`. Set `getMessage` in your socket config to improve poll vote decryption reliability.
 </Tip>
 
+### Add a poll option
+
+Add an option to an existing poll by passing the poll message key. Baileys encrypts the option with the poll message secret, looking it up from the stored poll; pass `messageSecret` yourself when the poll is not in the store.
+
+```typescript
+await sock.sendMessage(jid, {
+    addPollOption: {
+        key: message.key,
+        optionName: 'New option'
+    }
+})
+```
+
 ## Link previews
 
 By default, WhatsApp Web does not generate link previews. Baileys can generate them for you, but you must first install the optional dependency:
